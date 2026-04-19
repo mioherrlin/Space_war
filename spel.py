@@ -30,12 +30,26 @@ class Sprite(turtle.Turtle):
         self.fd(self.speed)
 
 
+class Player(Sprite):
+     def __init__(self, spriteshape, color, startx, starty):
+        Sprite.__init__(self, spriteshape, color, startx, starty)
+        self.speed = 4
+        self.lifes = 3
+
+     def turn_left(self):
+         self.lt(45)
+
+
 
 #Creat my sprites
-player = Sprite("triangle", "white", 0, 0)
+player = Player("triangle", "white", 0, 0)
+
+
+#Keyboard bindings
+turtle.onkey(player.turn_left, "Left")
+turtle.listen()
 
 #Main game loop
 while True:
     player.move()
-
 delay = input("Press enter to finish. ")
