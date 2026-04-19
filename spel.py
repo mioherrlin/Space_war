@@ -26,10 +26,16 @@ class Sprite(turtle.Turtle):
         self.goto(startx, starty)
         self.speed = 1
 
+    def move(self):
+        self.fd(self.speed)
+
+
 
 #Creat my sprites
 player = Sprite("triangle", "white", 0, 0)
 
-
+#Main game loop
+while True:
+    player.move()
 
 delay = input("Press enter to finish. ")
